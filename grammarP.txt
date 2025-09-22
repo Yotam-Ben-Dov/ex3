@@ -1,0 +1,242 @@
+# Symbols in the grammar are case-sensitive.
+# 
+# This grammar uses a convention that
+#    - terminals are lowercase          (president)
+#    - preterminals are capitalized     (Noun)
+#    - other nonterminals are all-caps  (NP)
+# 
+# This convention just makes grammars more readable to humans.  Thus:
+#
+#    - When *you* are writing grammars, you should 
+#      follow this convention unless you have a good reason not to.  
+#
+#    - But the  *program* should still work with grammars that don't
+#      follow this convention.  So how can the program reliably tell
+#      the difference between terminal and nonterminal symbols?  If
+#      there is at least one rule for rewriting a symbol, then that
+#      symbol is a nonterminal and should be rewritten.
+#######################
+
+# Rules for creating full sentences.
+
+8	ROOT	S .
+1	ROOT	S !
+1	ROOT	is it true that S ?     # mixing terminals and nonterminals is ok.
+
+# The basic grammar rules.  Here's what the abbreviations stand for:
+#    S  = sentence
+#    NP = noun phrase
+#    VP = verb phrase
+#    PP = prepositional phrase
+#    Det = determiner (sometimes called "article")
+#    Prep = preposition
+#    Adj = adjective
+
+1	S	NP VP
+0.3	S	NP , APPOS , VP
+
+# Clause complement
+1	SBAR	that S
+
+# NP rules - Keep recursive rules to avoid infinite recursion
+4	NP	Det Noun
+1	NP	NP PP
+0.2	NP	NP and NP
+0.2	NP	NP SBAR		# for part 4 (c), kept low to avoid heavy recursion
+1	NP	 Proper
+0.2	NP	NP 's Noun	# part 5
+
+# VP rules - Keep recursive rules low
+1	VP	Vtrans NP
+1	VP	Vint PP
+1	VP	Vint
+1	VP	VP PP
+1	VP	is Adj
+1	VP	is NP
+1	VP	is Ving NP
+1	VP	Vclause SBAR
+0.2	VP	VP and VP	# tends to create extensive recursion if high, so kept to a minimum
+
+# Adverb rules
+1	Adj	Adv Adj
+
+# Prepositional Phrase rules
+1	PP	Prep NP
+0.1	PP	PP PP
+
+# Appositive rules - for part 4's (g)
+0.5	APOS	APPOS , APPOS
+1	APPOS	Det Noun
+1	APPOS	Proper
+1	APPOS	Age
+1	APPOS	who VP
+
+# Noun rules
+1	Noun	Adj Noun
+1	Noun	president
+1	Noun	sandwich
+1	Noun	pickle
+1	Noun	chief of staff
+1	Noun	floor
+1	Noun	desk
+1	Noun	proposal
+1	Noun	cat
+1	Noun	dog
+1	Noun	bird
+1	Noun	book
+1	Noun	computer
+1	Noun	table
+1	Noun	window
+1	Noun	door
+1	Noun	meeting
+1	Noun	report
+1	Noun	coffee
+1	Noun	lunch
+1	Noun	car
+1	Noun	house
+1	Noun	manager
+
+#  Proper Nouns rules
+1	Proper	Sally
+1	Proper	it
+1	Proper	John
+1	Proper	Mary
+1	Proper	Bob
+1	Proper	Alice
+1	Proper	David
+1	Proper	Susan
+1	Proper	Michael
+1	Proper	Jennifer
+
+# Vocabulary.  Your program can see that "ate" is a terminal
+# symbol because there exists no rule for rewriting it.
+# Any symbol that can rewrite as a terminal (or a string of 
+# terminals, like "chief of staff") is called a "preterminal."  Notice 
+# that a preterminal is a special kind of nonterminal.
+
+# Verb rules
+1	Vtrans	ate
+1	Vtrans	wanted
+1	Vtrans	kissed
+1	Vtrans	pickled
+1	Vtrans	understood
+1	Vtrans	worked
+1	Vtrans	perplexed
+1	Vtrans	loved
+1	Vtrans	helped
+1	Vtrans	pushed
+1	Vtrans	pulled
+1	Vtrans	carried
+1	Vtrans	dropped
+1	Vtrans	threw
+1	Vtrans	caught
+1	Vtrans	found
+1	Vtrans	lost
+1	Vtrans	bought
+1	Vtrans	sold
+1	Vtrans	made
+
+1	Vint	sighed
+1	Vint	worked
+1	Vint	slept
+1	Vint	ran
+1	Vint	walked
+1	Vint	jumped
+1	Vint	laughed
+1	Vint	cried
+1	Vint	smiled
+1	Vint	danced
+1	Vint	sang
+1	Vint	waited
+
+1	Vclause	thought
+1	Vclause	believed
+1	Vclause	said
+1	Vclause	knew
+1	Vclause	hoped
+1	Vclause	wished
+1	Vclause	realized
+1	Vclause	discovered
+
+1	Ving	eating
+1	Ving	sleeping
+1	Ving	running
+1	Ving	working
+1	Ving	reading
+1	Ving	writing
+1	Ving	cooking
+1	Ving	dancing
+
+# Determiner rules
+1	Det	the
+1	Det	a
+1	Det	every
+1	Det	this
+1	Det	that
+
+# Adjective rules
+1	Adj	fine
+1	Adj	delicious
+1	Adj	perplexed
+1	Adj	pickled
+1	Adj	lazy
+1	Adj	happy
+1	Adj	sad
+1	Adj	angry
+1	Adj	tired
+1	Adj	excited
+1	Adj	beautiful
+1	Adj	ugly
+1	Adj	large
+1	Adj	small
+1	Adj	old
+1	Adj	new
+1	Adj	young
+1	Adj	smart
+1	Adj	silly
+1	Adj	brave
+# Adverb rules
+1	Adv	very
+1	Adv	extremely
+1	Adv	quite
+1	Adv	rather
+1	Adv	somewhat
+1	Adv	fairly
+1	Adv	really
+
+# Preposition rules
+1	Prep	with
+1	Prep	on
+1	Prep	under
+1	Prep	in
+1	Prep	over
+1	Prep	behind
+1	Prep	beside
+1	Prep	between
+1	Prep	through
+1	Prep	across
+1	Prep	near
+1	Prep	by
+1	Prep	for
+1	Prep	to
+1	Prep	from
+1	Prep	during
+1	Prep	before
+1	Prep	after
+
+# Age rules
+1	Age	59 years old
+1	Age	12 years old
+1	Age	42 years old
+1	Age	89 years young
+1	Age	11 weeks old
+1	Age	25 years old
+1	Age	30 years old
+1	Age	65 years old
+1	Age	18 years old
+1	Age	21 years old
+1	Age	75 years old
+1	Age	3 months old
+1	Age	6 months old
+1	Age	2 years old
+1	Age	100 years oldA
